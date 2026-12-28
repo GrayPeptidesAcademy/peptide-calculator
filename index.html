@@ -2402,7 +2402,7 @@ function qcAnswered_(f, scroll) {
     if (newly) QC.reached = i + 1;
     qcRender(false);
     if (newly && scroll) {
-        setTimeout(() => document.getElementById('qc-step-' + (i + 1)).scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        setTimeout(() => document.getElementById('qc-step-' + (i + 1)).scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
     }
 }
 
