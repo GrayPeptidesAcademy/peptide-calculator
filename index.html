@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Geist:wght@400..800&display=swap" rel="stylesheet">
     <title>Peptide Calculator | Gray Peptides Academy</title>
     <meta name="description" content="Peptide reconstitution and intranasal dosage calculators for the Gray Peptides Academy community.">
     <style>
@@ -10,7 +13,7 @@
 
         html { overflow-x: hidden; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: #fafafa;
             min-height: 100vh;
             color: #09090b;
@@ -41,7 +44,7 @@
             font-weight: 500;
             color: #71717a;
             margin-bottom: 6px;
-            letter-spacing: 0.5px;
+            letter-spacing: 0;
         }
 
         h1 {
@@ -1289,6 +1292,15 @@
                 min-height: 200px !important;
             }
         }
+
+        /* ── Typography: DM Sans for text, Geist for headings and numbers ── */
+        button, input, select, textarea { font-family: inherit; }
+        h1, h2, h3, .section-title, .qc-step-title, .draw-units, .metric-value, .calorie-result-value,
+        .intranasal-result-value, .info-title, .nasal-specs-title { font-family: 'Geist', 'DM Sans', -apple-system, 'Segoe UI', sans-serif; }
+        h1 { letter-spacing: -0.03em; font-weight: 600; }
+        .tab-btn { padding-left: 6px; padding-right: 6px; }
+        .tab-subtitle { font-size: 0.68rem; }
+        .qc-step-title, .info-title { letter-spacing: -0.015em; }
 
         /* ══ Mobile readability pass ══ */
         @media (max-width: 500px) {
@@ -2564,7 +2576,7 @@ function qcSyringeSVG(units, max, pre) {
         if (isM) ticks += '<text x="' + X + '" y="108" font-size="' + tf + '" font-weight="600" fill="#7a8494" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif">' + i + '</text>';
     }
     const lx = Math.max(mob ? 222 : 175, Math.min(mob ? 488 : 525, x));
-    const font = "font-family=\"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif\"";
+    const font = "font-family=\"'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif\"";
     return '<svg viewBox="' + (mob ? '85 0 540 135' : '0 0 700 130') + '" role="img" aria-label="Syringe drawn to ' + qcNum(units, 1) + ' units" style="display:block;width:100%;height:auto;">' +
         '<defs><linearGradient id="' + pre + 'Fluid" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#29A9ED" stop-opacity="0.9"/><stop offset="100%" stop-color="#1c86c8" stop-opacity="0.9"/></linearGradient>' +
         '<linearGradient id="' + pre + 'Barrel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d8dde6"/><stop offset="100%" stop-color="#eef0f4"/></linearGradient></defs>' +
